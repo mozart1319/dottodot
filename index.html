@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DotToDot - Offline Printable Connect the Dots</title>
+<meta name="description" content="Make printable connect-the-dots worksheets offline: 8 pictures, 15-90 evenly spaced dots, count by 1s, 2s or 5s or letters, print with a separate answer key. Letter or A4. No account. USD 6.99 one-time purchase.">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="stylesheet" href="./styles.css">
+<style id="pageRule">@page { size: Letter portrait; margin: 0; }</style>
+</head>
+<body>
+<main class="app">
+  <header class="topbar no-print">
+    <div>
+      <h1>DotToDot</h1>
+      <p class="tagline">Pick a picture, set the dots, connect them in order — the picture appears.</p>
+    </div>
+    <p class="price">USD 6.99 one-time purchase (Microsoft Store) - No subscription</p>
+  </header>
+  <div class="layout">
+    <section class="panel controls no-print" aria-labelledby="setupHeading">
+      <h2 id="setupHeading">1 - Picture and dots</h2>
+      <label class="field" for="titleInput">Sheet title
+        <input id="titleInput" type="text" maxlength="40" value="Connect the Dots">
+      </label>
+      <div class="meta-grid">
+        <label class="field" for="pictureSelect">First picture
+          <select id="pictureSelect">
+            <option value="star" selected>Star</option>
+            <option value="heart">Heart</option>
+            <option value="fish">Fish</option>
+            <option value="rocket">Rocket</option>
+            <option value="house">House</option>
+            <option value="pine">Pine tree</option>
+            <option value="balloon">Balloon</option>
+            <option value="apple">Apple</option>
+          </select>
+        </label>
+        <label class="field" for="dotsSelect">Dots per picture
+          <select id="dotsSelect">
+            <option value="15">15 dots - easy</option>
+            <option value="25">25 dots</option>
+            <option value="40" selected>40 dots</option>
+            <option value="60">60 dots</option>
+            <option value="90">90 dots - hard</option>
+          </select>
+        </label>
+      </div>
+      <div class="meta-grid">
+        <label class="field" for="numberingSelect">Numbering
+          <select id="numberingSelect">
+            <option value="ones" selected>Count by 1s</option>
+            <option value="twos">Count by 2s</option>
+            <option value="fives">Count by 5s</option>
+            <option value="letters">Letters A, B, C</option>
+          </select>
+        </label>
+        <label class="field" for="setSelect">Pictures in set
+          <select id="setSelect">
+            <option value="1">1 picture</option>
+            <option value="2">2 pictures</option>
+            <option value="4" selected>4 pictures</option>
+            <option value="8">8 pictures - all</option>
+          </select>
+        </label>
+      </div>
+      <div class="meta-grid">
+        <label class="field" for="marginSelect">Margins (mm)
+          <select id="marginSelect">
+            <option value="10" selected>10 mm</option>
+            <option value="15">15 mm</option>
+            <option value="20">20 mm</option>
+          </select>
+        </label>
+        <div class="field">
+          <span class="field-label">Next picture</span>
+          <button id="nextPictureBtn" type="button" class="wide-btn">Rotate first picture</button>
+        </div>
+      </div>
+      <label class="field check" for="hintCheck">
+        <input id="hintCheck" type="checkbox"> Light grey outline hint behind the dots
+      </label>
+      <label class="field check" for="nameLineCheck">
+        <input id="nameLineCheck" type="checkbox" checked> Name and date line at the top of page 1
+      </label>
+      <label class="field check" for="keyCheck">
+        <input id="keyCheck" type="checkbox" checked> Answer key pages after the questions
+      </label>
+      <p id="formError" class="error" hidden></p>
+      <p id="sheetInfo" class="hint"></p>
+      <p class="hint">Dots are evenly spaced along each outline, so the count is exact. A set follows the picture order and wraps around. Print at 100% (Actual size) - not Fit to Page. Nothing is uploaded or saved; reloading starts again.</p>
+    </section>
+    <section class="panel preview-panel" aria-labelledby="printHeading">
+      <div class="no-print">
+        <h2 id="printHeading">2 - Print</h2>
+        <div class="meta-grid">
+          <label class="field" for="paperSelect">Paper
+            <select id="paperSelect">
+              <option value="Letter" selected>US Letter</option>
+              <option value="A4">A4</option>
+            </select>
+          </label>
+          <label class="field" for="orientationSelect">Orientation
+            <select id="orientationSelect">
+              <option value="portrait" selected>Portrait</option>
+              <option value="landscape">Landscape</option>
+            </select>
+          </label>
+        </div>
+        <div class="row"><button id="printBtn" class="primary" type="button">Print / Save as PDF</button></div>
+        <p class="hint">Print at 100%. The preview below is exactly what prints; answer key pages follow the questions.</p>
+      </div>
+      <div id="sheet" class="sheet" data-orientation="portrait" data-paper="Letter"></div>
+      <p class="hint no-print">Preview below is exactly what prints. Each picture gets its own page.</p>
+    </section>
+  </div>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
